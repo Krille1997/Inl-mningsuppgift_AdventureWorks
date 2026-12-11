@@ -107,11 +107,44 @@ ORDER BY Totalsales DESC;
 
 -- Total försäljning inom tidsperiod
 SELECT
-SUM(c.LineTotal) AS Totalsales
+CASE
+WHEN SUM(c.LineTotal) IS NULL THEN 0
+ELSE SUM(c.LineTotal)
+END AS TotalSales
 
 FROM Sales.SalesOrderDetail AS c
 LEFT JOIN Sales.SalesOrderHeader AS soh
 ON c.SalesOrderID = soh.SalesOrderID
 
-WHERE soh.OrderDate >= '2022-06-01'
-AND soh.OrderDate < '2022-07-01'
+WHERE soh.OrderDate >= '2023-05-01'
+AND soh.OrderDate < '2023-05-30'
+
+-- Tidsperiod 2
+
+SELECT
+CASE
+WHEN SUM(c.LineTotal) IS NULL THEN 0
+ELSE SUM(c.LineTotal)
+END AS TotalSales
+
+FROM Sales.SalesOrderDetail AS c
+LEFT JOIN Sales.SalesOrderHeader AS soh
+ON c.SalesOrderID = soh.SalesOrderID
+
+WHERE soh.OrderDate >= '2024-05-01'
+AND soh.OrderDate < '2024-05-30'
+
+-- Tidsperiod 3
+
+SELECT
+CASE
+WHEN SUM(c.LineTotal) IS NULL THEN 0
+ELSE SUM(c.LineTotal)
+END AS TotalSales
+
+FROM Sales.SalesOrderDetail AS c
+LEFT JOIN Sales.SalesOrderHeader AS soh
+ON c.SalesOrderID = soh.SalesOrderID
+
+WHERE soh.OrderDate >= '2025-05-01'
+AND soh.OrderDate < '2025-05-30'
