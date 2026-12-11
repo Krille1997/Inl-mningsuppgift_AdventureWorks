@@ -1,44 +1,5 @@
 USE AdventureWorks2025;
 
-SELECT TOP 10 *
-FROM Sales.SalesOrderDetail;
-
-SELECT TOP 10 ProductID, Name, ProductSubcategoryID
-FROM Production.Product
-WHERE ProductSubcategoryID IS NOT NULL;
-
-SELECT TOP 10 *
-FROM Production.Product;
-
-SELECT TOP 10 *
-FROM Production.ProductSubcategory;
-
-SELECT *
-FROM Production.ProductCategory;
-
-SELECT TOP 10
-c.SalesOrderDetailID,
-c.ProductID,
-p.Name,
-SUM(c.LineTotal) AS Totalsales
-p.ProductSubcategoryID,
-ps.Name AS SubcategoryName,
-COUNT(pc.ProductCategoryID),
-pc.Name AS CategoryName
-
-FROM Sales.SalesOrderDetail AS c
-LEFT JOIN Production.Product AS p
-ON c.ProductID = p.ProductID
-
-LEFT JOIN Production.ProductSubcategory AS ps
-ON p.ProductSubcategoryID = ps.ProductSubcategoryID
-
-LEFT JOIN Production.ProductCategory AS pc
-ON ps.ProductCategoryID = pc.ProductCategoryID
-
-GROUP BY pc.ProductCategoryID;
-
-
 'Fråga 1:'
 
 SELECT
@@ -65,12 +26,6 @@ FROM Sales.SalesOrderDetail;
 
 'Fråga 2:'
 
-SELECT TOP 5 *
-FROM Sales.SalesOrderDetail;
-
-SELECT TOP 5 *
-FROM Sales.SalesOrderHeader;
-
 SELECT
 SUM(s.LineTotal) AS TotalSales,
 YEAR(OrderDate) AS År,
@@ -88,11 +43,18 @@ ORDER BY År, Månad;
 
 'Fråga 3:'
 
-SELECT TOP 5 *
-FROM Sales.SalesOrderDetail
+SELECT
+SUM(sd.LineTotal) AS TotalSales,
+COALESCE(st.Name, 'Saknar region') AS Region,
+COUNT(DISTINCT so.CustomerID) AS UniqeCustomers,
+COUNT(so.CustomerID) AS CustomerOrders
 
-SELECT TOP 5 *
-FROM Sales.SalesOrderHeader
+FROM Sales.SalesOrderDetail AS sd
+LEFT JOIN Sales.SalesOrderHeader AS so
+ON sd.SalesOrderID = so.SalesOrderID
 
-SELECT TOP 5 *
-FROM Sales.SalesTerritory
+LEFT JOIN Sales.SalesTerritory AS st
+ON so.TerritoryID = st.TerritoryID
+
+GROUP BY st.Name
+ORDER BY TotalSales DESC;
