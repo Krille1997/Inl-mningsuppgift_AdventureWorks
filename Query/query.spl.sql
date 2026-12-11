@@ -1,6 +1,6 @@
 USE AdventureWorks2025;
 
-'Fråga 1:'
+-- Fråga 1:
 
 SELECT
 SUM(c.LineTotal) AS Totalsales,
@@ -23,8 +23,7 @@ SELECT SUM(LineTotal) AS TotalSales
 FROM Sales.SalesOrderDetail;
 
 
-
-'Fråga 2:'
+-- Fråga 2:
 
 SELECT
 SUM(s.LineTotal) AS TotalSales,
@@ -41,13 +40,12 @@ GROUP BY YEAR(OrderDate), MONTH(OrderDate)
 ORDER BY År, Månad;
 
 
-'Fråga 3:'
+-- Fråga 3:
 
 SELECT
 SUM(sd.LineTotal) AS TotalSales,
 COALESCE(st.Name, 'Saknar region') AS Region,
-COUNT(DISTINCT so.CustomerID) AS UniqeCustomers,
-COUNT(so.CustomerID) AS CustomerOrders
+COUNT(DISTINCT so.CustomerID) AS UniqeCustomers
 
 FROM Sales.SalesOrderDetail AS sd
 LEFT JOIN Sales.SalesOrderHeader AS so
@@ -58,3 +56,20 @@ ON so.TerritoryID = st.TerritoryID
 
 GROUP BY st.Name
 ORDER BY TotalSales DESC;
+
+-- Kontrollera kundantalet i en av regionerna.
+
+SELECT
+COALESCE(st.Name, 'Saknar region') AS Region,
+COUNT(DISTINCT so.CustomerID) AS UniqeCustomers
+
+FROM Sales.SalesOrderDetail AS sd
+LEFT JOIN Sales.SalesOrderHeader AS so
+ON sd.SalesOrderID = so.SalesOrderID
+
+LEFT JOIN Sales.SalesTerritory AS st
+ON so.TerritoryID = st.TerritoryID
+
+WHERE st.TerritoryID = 4
+
+GROUP BY st.Name;
