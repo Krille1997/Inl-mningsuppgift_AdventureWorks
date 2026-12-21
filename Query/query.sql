@@ -83,7 +83,7 @@ FROM Sales.SalesOrderDetail;
 -- Försäljning kategori inom tidsperiod
 
 SELECT
-SUM(c.LineTotal) AS Totalsales,
+SUM(c.LineTotal) AS TotalSales,
 COALESCE(pc.Name, 'Saknar kategori') AS CategoryNames
 
 FROM Sales.SalesOrderDetail AS c
@@ -105,55 +105,11 @@ AND soh.OrderDate < '2022-07-01'
 GROUP BY COALESCE(pc.Name, 'Saknar kategori')
 ORDER BY Totalsales DESC;
 
--- Total försäljning inom tidsperiod
-SELECT
-CASE
-WHEN SUM(c.LineTotal) IS NULL THEN 0
-ELSE SUM(c.LineTotal)
-END AS TotalSales
-
-FROM Sales.SalesOrderDetail AS c
-LEFT JOIN Sales.SalesOrderHeader AS soh
-ON c.SalesOrderID = soh.SalesOrderID
-
-WHERE soh.OrderDate >= '2023-05-01'
-AND soh.OrderDate < '2023-05-30'
-
--- Tidsperiod 2
-
-SELECT
-CASE
-WHEN SUM(c.LineTotal) IS NULL THEN 0
-ELSE SUM(c.LineTotal)
-END AS TotalSales
-
-FROM Sales.SalesOrderDetail AS c
-LEFT JOIN Sales.SalesOrderHeader AS soh
-ON c.SalesOrderID = soh.SalesOrderID
-
-WHERE soh.OrderDate >= '2024-05-01'
-AND soh.OrderDate < '2024-05-30'
-
--- Tidsperiod 3
-
-SELECT
-CASE
-WHEN SUM(c.LineTotal) IS NULL THEN 0
-ELSE SUM(c.LineTotal)
-END AS TotalSales
-
-FROM Sales.SalesOrderDetail AS c
-LEFT JOIN Sales.SalesOrderHeader AS soh
-ON c.SalesOrderID = soh.SalesOrderID
-
-WHERE soh.OrderDate >= '2025-05-01'
-AND soh.OrderDate < '2025-05-30'
-
 -- Försäljning inom två tidsperiod samtidigt
 
 SELECT
 COALESCE(pc.Name, 'Saknar kategori') AS CategoryNames,
-SUM(c.LineTotal) AS Totalsales,
+SUM(c.LineTotal) AS TotalSales,
 
 SUM(CASE
 WHEN soh.OrderDate >= '2022-06-01'
@@ -226,3 +182,47 @@ ON ps.ProductCategoryID = pc.ProductCategoryID
 
 GROUP BY YEAR(o.OrderDate), MONTH(o.OrderDate)
 ORDER BY År, Månad;
+
+-- Total försäljning inom tidsperiod
+SELECT
+CASE
+WHEN SUM(c.LineTotal) IS NULL THEN 0
+ELSE SUM(c.LineTotal)
+END AS TotalSales
+
+FROM Sales.SalesOrderDetail AS c
+LEFT JOIN Sales.SalesOrderHeader AS soh
+ON c.SalesOrderID = soh.SalesOrderID
+
+WHERE soh.OrderDate >= '2024-05-01'
+AND soh.OrderDate < '2024-06-01'
+
+-- Tidsperiod 2
+
+SELECT
+CASE
+WHEN SUM(c.LineTotal) IS NULL THEN 0
+ELSE SUM(c.LineTotal)
+END AS TotalSales
+
+FROM Sales.SalesOrderDetail AS c
+LEFT JOIN Sales.SalesOrderHeader AS soh
+ON c.SalesOrderID = soh.SalesOrderID
+
+WHERE soh.OrderDate >= '2025-05-01'
+AND soh.OrderDate < '2025-06-01'
+
+-- Tidsperiod 3
+
+SELECT
+CASE
+WHEN SUM(c.LineTotal) IS NULL THEN 0
+ELSE SUM(c.LineTotal)
+END AS TotalSales
+
+FROM Sales.SalesOrderDetail AS c
+LEFT JOIN Sales.SalesOrderHeader AS soh
+ON c.SalesOrderID = soh.SalesOrderID
+
+WHERE soh.OrderDate >= '2026-05-01'
+AND soh.OrderDate < '2026-06-01'
