@@ -1,6 +1,6 @@
 USE AdventureWorks2025;
 
--- Fråga 1:
+-- Försäljning per produktkategori
 
 SELECT
 SUM(c.LineTotal) AS Totalsales,
@@ -20,7 +20,7 @@ GROUP BY COALESCE(pc.Name, 'Saknar kategori')
 ORDER BY Totalsales DESC;
 
 
--- Fråga 2:
+-- Försäljning per månad
 
 SELECT
 SUM(s.LineTotal) AS TotalSales,
@@ -39,7 +39,7 @@ GROUP BY YEAR(OrderDate), MONTH(OrderDate)
 ORDER BY År, Månad;
 
 
--- Fråga 3:
+-- Försäljning och kunder per region
 
 SELECT
 SUM(sd.LineTotal) AS TotalSales,
@@ -149,8 +149,7 @@ ON c.SalesOrderID = soh.SalesOrderID
 WHERE soh.OrderDate >= '2025-05-01'
 AND soh.OrderDate < '2025-05-30'
 
-------
-
+-- Försäljning inom två tidsperiod samtidigt
 
 SELECT
 COALESCE(pc.Name, 'Saknar kategori') AS CategoryNames,
@@ -194,7 +193,7 @@ AND soh.OrderDate < '2024-06-01'
 GROUP BY COALESCE(pc.Name, 'Saknar kategori')
 ORDER BY Totalsales DESC
 
--------------------
+-- Lokalisera om det finns NULL i någon katekori
 
 SELECT
 YEAR(o.OrderDate) AS År,
