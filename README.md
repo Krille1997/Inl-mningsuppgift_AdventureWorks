@@ -35,7 +35,7 @@ Projektet är uppdelat i följande mappar och filer:
 1. Ladda ner projektet från GitHub.
 2. Starta SQL Server och återställ databasen AdventureWorks2025.
 3. Installera ODBC Driver 18 for SQL Server (om det saknas).
-4. Installera biblioteken med `pip install -r requirements.txt`.
+4. Installera biblioteken med pip install -r requirements.txt.
 5. Öppna Notebook/Report.ipynb.
 6. Välj rätt Python-miljö.
 7. Anpassa anslutningsuppgifterna efter din lokala SQL Server.
