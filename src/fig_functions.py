@@ -68,7 +68,17 @@ class AnalysFig:
     def customer_region(self):
         fig, ax = plt.subplots(figsize=(12, 6))
 
-        ax.bar(self.df['Region'], self.df['UniqueCustomers'], color='orange', alpha=0.8)
+        bars = ax.bar(self.df['Region'], self.df['UniqueCustomers'], color='orange', alpha=0.8)
+
+        for bar in bars:
+            height = bar.get_height()
+            ax.text(
+                bar.get_x() + bar.get_width()/2,
+                height,
+                f'{int(height)}',
+                ha='center',
+                va='bottom'
+            )
 
         ax.set_title("Antal unika kunder per region")
         ax.set_xlabel("Region")
